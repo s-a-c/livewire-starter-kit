@@ -1,0 +1,28 @@
+{
+    "agents": [
+        "claude_code",
+        "codex",
+        "copilot",
+        "cursor",
+        "gemini",
+        "opencode",
+        "junie"
+    ],
+    "guidelines": true,
+    "herd_mcp": true,
+    "mcp": true,
+    "packages": [
+        "filament/filament",
+        "laravel/fortify",
+        "filament/blueprint",
+        "spatie/laravel-ray"
+    ],
+    "sail": false,
+    "skills": [
+        "fluxui-development",
+        "livewire-development",
+        "pest-testing",
+        "tailwindcss-development",
+        "debugging-output-and-previewing-html-using-ray"
+    ]
+}

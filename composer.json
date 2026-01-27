@@ -1,0 +1,202 @@
+{
+    "name": "laravel/livewire-starter-kit",
+    "description": "The s6cfficial Laravel starter kit for Livewire.",
+    "license": "MIT",
+    "type": "project",
+    "keywords": [
+        "laravel",
+        "livewire",
+        "tailwindcss",
+        "framework"
+    ],
+    "require": {
+        "php": "^8.5",
+        "filament/filament": "^5.1.1",
+        "gehrisandro/tailwind-merge-laravel": "^1.3",
+        "laravel/fortify": "^1.33",
+        "laravel/framework": "^12.48.1",
+        "laravel/tinker": "^2.11.0",
+        "livewire/flux": "^2.11.1",
+        "livewire/flux-pro": "^2.11.1",
+        "livewire/livewire": "^4.1",
+        "povils/figlet": "^0.1.0"
+    },
+    "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.16.5",
+        "barryvdh/laravel-ide-helper": "^3.6.1",
+        "carthage-software/mago": "^1.2.2",
+        "driftingly/rector-laravel": "^2.1.9",
+        "ergebnis/composer-normalize": "^2.49.0",
+        "fakerphp/faker": "^1.24.1",
+        "filament/blueprint": "^2.1.0",
+        "infection/infection": "^0.32.3",
+        "jasonmccreary/laravel-test-assertions": "^2.8",
+        "larastan/larastan": "^3.9.1",
+        "laravel-labs/starter-kit-browser-tests": "dev-main",
+        "laravel/boost": "^2.0",
+        "laravel/pail": "^1.2.4",
+        "laravel/pint": "^1.27",
+        "laravel/sail": "^1.52",
+        "mockery/mockery": "^1.6.12",
+        "nunomaduro/collision": "^8.8.3",
+        "pestphp/pest": "^4.3.1",
+        "pestphp/pest-plugin-arch": "^4.0",
+        "pestphp/pest-plugin-browser": "^4.2.1",
+        "pestphp/pest-plugin-faker": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "pestphp/pest-plugin-profanity": "^4.2.1",
+        "pestphp/pest-plugin-type-coverage": "^4.0.3",
+        "php-parallel-lint/php-console-color": "^1.0.1",
+        "php-parallel-lint/php-console-highlighter": "^1.0",
+        "php-parallel-lint/php-parallel-lint": "^1.4",
+        "phpstan/extension-installer": "^1.4.3",
+        "phpstan/phpstan": "^2.1.37",
+        "phpstan/phpstan-deprecation-rules": "^2.0.3",
+        "phpstan/phpstan-phpunit": "^2.0.12",
+        "phpstan/phpstan-strict-rules": "^2.0.8",
+        "rector/rector": "^2.3.4",
+        "rector/type-perfect": "^2.1.2",
+        "roave/security-advisories": "dev-latest",
+        "soloterm/solo": "^0.5",
+        "spatie/laravel-ray": "^1.43.5",
+        "spatie/laravel-web-tinker": "^1.10.1",
+        "spatie/pest-plugin-snapshots": "^2.2.1"
+    },
+    "repositories": [
+        {
+            "name": "flux-pro",
+            "type": "composer",
+            "url": "https://composer.fluxui.dev"
+        },
+        {
+            "name": "filament",
+            "type": "composer",
+            "url": "https://packages.filamentphp.com/composer"
+        },
+        {
+            "name": "laravel-labs-starter-kit-browser-tests",
+            "type": "vcs",
+            "url": "https://github.com/laravel-labs/starter-kit-browser-tests"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "carthage-software/mago": true,
+            "cweagans/composer-patches": true,
+            "ergebnis/composer-normalize": true,
+            "infection/extension-installer": true,
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true,
+            "phpstan/extension-installer": true
+        },
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "scripts": {
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php artisan boost:update --ansi"
+        ],
+        "pre-package-uninstall": [
+            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --graceful --ansi"
+        ],
+        "banner": [
+            "@php -r 'require \"vendor/autoload.php\"; App\\Support\\Console\\Banner::display(array_slice($argv, 1));' -- "
+        ],
+        "ci": [
+            "@banner \"CI Pipeline\" \"1;36\"",
+            "@ci:pint",
+            "@ci:phpstan",
+            "@ci:arch",
+            "@ci:test"
+        ],
+        "ci:arch": [
+            "@banner \"CI: Architecture Tests\" \"1;36\"",
+            "@php vendor/bin/pest --testsuite=Arch --compact 2>&1"
+        ],
+        "ci:phpstan": [
+            "@banner \"CI: PHPStan\" \"1;36\"",
+            "@php vendor/bin/phpstan analyse --memory-limit=512M"
+        ],
+        "ci:pint": [
+            "@banner \"CI: Pint Check\" \"1;36\"",
+            "@php vendor/bin/pint --test"
+        ],
+        "ci:test": [
+            "@banner \"CI: Tests\" \"1;36\"",
+            "@php artisan test --compact 2>&1"
+        ],
+        "ci:test:coverage": [
+            "@banner \"CI Coverage Check\" \"1;35\"",
+            "@php -d error_reporting=\"E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED\" -d xdebug.mode=off -d pcov.enabled=1 php artisan test --coverage --min=100 2>&1"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+        ],
+        "lint": [
+            "pint --parallel"
+        ],
+        "log": [
+            "@php -r 'require \"vendor/autoload.php\"; App\\Support\\Console\\Banner::log(array_slice($argv, 1));' -- "
+        ],
+        "setup": [
+            "@banner \"Project Setup\" \"0;32\"",
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "npm install",
+            "npm run build"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@test:lint",
+            "@php artisan test"
+        ],
+        "test:lint": [
+            "pint --parallel --test"
+        ],
+        "update:requirements": [
+            "@banner \"Update Requirements\" \"1;97\"",
+            "composer normalize",
+            "composer bump",
+            "composer update -Wo",
+            "npx npm-check-updates -u",
+            "npm update"
+        ]
+    },
+    "$schema": "https://getcomposer.org/schema.json"
+}
